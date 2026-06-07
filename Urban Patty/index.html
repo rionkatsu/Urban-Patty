@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Patty - Restaurant Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="header-left">
+      <button type="button" class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">☰</button>
+      <h1>🍔 Urban Patty</h1>
+    </div>
+    <div class="header-right">
+      <button type="button" onclick="toggleKDS()" class="header-btn">🖥️ Kitchen Display</button>
+      <div class="user-badge" id="userBadge">
+        <span>👤 Guest</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar open" id="sidebar" role="navigation" aria-label="Main navigation">
+      <nav class="sidebar-nav">
+        <a href="#" onclick="showPage('dashboard'); return false;" class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="#" onclick="showPage('pos'); return false;" class="nav-item" data-page="pos">
+          <span class="nav-icon">🛒</span>
+          <span class="nav-text">New Order</span>
+        </a>
+        <a href="#" onclick="showPage('orders'); return false;" class="nav-item" data-page="orders">
+          <span class="nav-icon">📋</span>
+          <span class="nav-text">Order Receipts</span>
+        </a>
+        <a href="#" onclick="showPage('menu'); return false;" class="nav-item" data-page="menu">
+          <span class="nav-icon">🍽️</span>
+          <span class="nav-text">Customer Menu</span>
+        </a>
+        <a href="#" onclick="showPage('staff'); return false;" class="nav-item" data-page="staff">
+          <span class="nav-icon">👥</span>
+          <span class="nav-text">Staffs</span>
+        </a>
+        <a href="#" onclick="showPage('inventory'); return false;" class="nav-item" data-page="inventory">
+          <span class="nav-icon">📦</span>
+          <span class="nav-text">Inventory</span>
+        </a>
+        <a href="#" onclick="showPage('bills'); return false;" class="nav-item" data-page="bills">
+          <span class="nav-icon">💰</span>
+          <span class="nav-text">Bills</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Urban Patty v1.0</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" role="main">
+      
+      <!-- DASHBOARD PAGE -->
+      <div id="dashboardPage" class="page active">
+        <div class="page-title">
+          <h2>📊 Dashboard</h2>
+          <button type="button" onclick="updateDashboard()" class="btn-action">🔄 Refresh</button>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🛒</div>
+            <div class="stat-info">
+              <h3 id="statOrders">0</h3>
+              <p>Orders Today</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+              <h3 id="statRevenue">₱0</h3>
+              <p>Revenue Today</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <h3 id="statStaff">0</h3>
+              <p>Active Staff</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info">
+              <h3 id="statInventory">0</h3>
+              <p>Low Stock</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="dashboard-grid">
+          <div class="dash-card">
+            <h3>Recent Orders</h3>
+            <div id="recentOrders"></div>
+          </div>
+          <div class="dash-card">
+            <h3>Popular Items</h3>
+            <div id="popularItems"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POS PAGE -->
+      <div id="posPage" class="page">
+        <div class="page-title">
+          <h2>🛒 New Order</h2>
+          <button type="button" onclick="clearPOSCart()" class="btn-action">🗑️ Clear</button>
+        </div>
+        <div class="pos-container">
+          <div class="pos-menu">
+            <div class="menu-tabs">
+              <button type="button" onclick="filterPOS('all')" class="tab-btn active">All Items</button>
+              <button type="button" onclick="filterPOS('burger')" class="tab-btn">🍔 Burgers</button>
+              <button type="button" onclick="filterPOS('drink')" class="tab-btn">🥤 Drinks</button>
+              <button type="button" onclick="filterPOS('side')" class="tab-btn">🍟 Sides</button>
+            </div>
+            <div id="posMenuItems" class="menu-grid-pos"></div>
+          </div>
+          <div class="pos-cart">
+            <h3>Current Order</h3>
+            <div id="posCartItems" class="cart-items-pos">
+              <p class="empty-text">No items added</p>
+            </div>
+            <div class="cart-summary">
+              <div class="cart-row">
+                <span>Subtotal</span>
+                <span>₱<span id="posSubtotal">0</span></span>
+              </div>
+              <div class="cart-row">
+                <span>Tax (12%)</span>
+                <span>₱<span id="posTax">0</span></span>
+              </div>
+              <div class="cart-row cart-total">
+                <span>Total</span>
+                <span>₱<span id="posTotal">0</span></span>
+              </div>
+            </div>
+            <button type="button" onclick="checkoutPOS()" class="btn-checkout">💳 Process Payment</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDERS PAGE -->
+      <div id="ordersPage" class="page">
+        <div class="page-title">
+          <h2>📋 Order Receipts</h2>
+        </div>
+        <div class="orders-filters">
+          <input type="text" id="orderSearch" placeholder="Search order number..." onkeyup="filterOrders()" aria-label="Search orders">
+          <select id="orderStatusFilter" onchange="filterOrders()" aria-label="Filter by status">
+            <option value="all">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Preparing">Preparing</option>
+            <option value="Ready">Ready</option>
+            <option value="Served">Served</option>
+          </select>
+        </div>
+        <div id="ordersList" class="orders-table"></div>
+      </div>
+
+      <!-- MENU PAGE -->
+      <div id="menuPage" class="page">
+        <div class="page-title">
+          <h2>🍽️ Customer Menu</h2>
+          <button type="button" onclick="openAddMenuItem()" class="btn-action">+ Add Item</button>
+        </div>
+        <div id="menuManagementList" class="menu-management"></div>
+      </div>
+
+      <!-- STAFF PAGE -->
+      <div id="staffPage" class="page">
+        <div class="page-title">
+          <h2>👥 Staff Management</h2>
+          <button type="button" onclick="showStaffLogin()" class="btn-action">🔐 Staff Login</button>
+        </div>
+        
+        <div id="staffLoginSection" class="staff-login-box hidden">
+          <h3>Staff Login</h3>
+          <label for="staffUser" class="sr-only">Username</label>
+          <input id="staffUser" type="text" placeholder="Username" value="admin">
+          <label for="staffPass" class="sr-only">Password</label>
+          <input id="staffPass" type="password" placeholder="Password" value="1234">
+          <button type="button" onclick="staffLogin()" class="btn-login-staff">Sign In</button>
+          <button type="button" onclick="hideStaffLogin()" class="btn-cancel-staff">Cancel</button>
+          <p class="login-hint">Default: admin / 1234</p>
+        </div>
+        
+        <div id="staffList" class="staff-grid"></div>
+      </div>
+
+      <!-- INVENTORY PAGE -->
+      <div id="inventoryPage" class="page">
+        <div class="page-title">
+          <h2>📦 Inventory Management</h2>
+          <button type="button" onclick="openAddInventory()" class="btn-action">+ Add Item</button>
+        </div>
+        <div id="inventoryList" class="inventory-table"></div>
+      </div>
+
+      <!-- BILLS PAGE -->
+      <div id="billsPage" class="page">
+        <div class="page-title">
+          <h2>💰 Bills & Expenses</h2>
+          <button type="button" onclick="openAddBill()" class="btn-action">+ Add Bill</button>
+        </div>
+        <div class="bills-summary">
+          <div class="bill-stat">
+            <h3>Total Bills</h3>
+            <p id="totalBills">₱0</p>
+          </div>
+          <div class="bill-stat">
+            <h3>This Month</h3>
+            <p id="monthlyBills">₱0</p>
+          </div>
+        </div>
+        <div id="billsList" class="bills-table"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div id="paymentModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+  <div class="modal-box">
+    <h2 id="paymentModalTitle">💳 Payment Method</h2>
+    <p>Total: ₱<span id="modalTotal">0</span></p>
+    <button type="button" onclick="processPayment('Cash')" class="payment-btn cash">💵 Cash</button>
+    <button type="button" onclick="processPayment('GCash')" class="payment-btn gcash">📱 GCash</button>
+    <button type="button" onclick="processPayment('Card')" class="payment-btn card">💳 Card</button>
+    <button type="button" onclick="closePayment()" class="btn-cancel">Cancel</button>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div id="receiptModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+  <div class="modal-box">
+    <div id="receiptPrint">
+      <div class="receipt-header">
+        <h2 id="receiptModalTitle">🍔 Urban Patty</h2>
+        <p>Where Flavor Meets Craft</p>
+        <small id="receiptDate"></small>
+      </div>
+      <div id="receiptItems"></div>
+      <div class="receipt-footer">
+        <p><strong>Total: ₱<span id="receiptTotal">0</span></strong></p>
+        <p>Payment: <span id="receiptPayment"></span></p>
+        <p class="thank-you">Thank you! 🍔</p>
+      </div>
+    </div>
+    <div class="receipt-actions">
+      <button type="button" onclick="printReceipt()" class="btn-print">🖨️ Print</button>
+      <button type="button" onclick="closeReceipt()" class="btn-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- KITCHEN DISPLAY -->
+<div id="kdsScreen" class="kds-overlay hidden" role="dialog" aria-modal="true" aria-label="Kitchen Display System">
+  <div class="kds-header">
+    <h1>🔥 KITCHEN DISPLAY</h1>
+    <div class="kds-stats">
+      <span>Pending: <strong id="kdsPending">0</strong></span>
+      <span>Preparing: <strong id="kdsPreparing">0</strong></span>
+      <span>Ready: <strong id="kdsReady">0</strong></span>
+      <button type="button" onclick="toggleKDS()" class="btn-close-kds">✕ Close</button>
+    </div>
+  </div>
+  <div id="kdsOrders" class="kds-grid"></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
